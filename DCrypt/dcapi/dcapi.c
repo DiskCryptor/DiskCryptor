@@ -20,6 +20,7 @@
 
 #include <windows.h>
 #include "defines.h"
+#include "dcconst.h"
 #include "dcapi.h"
 
 static HANDLE g_dc_mutex;
@@ -53,6 +54,10 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD dwReason, LPVOID lpvReserved)
 	{
 		case DLL_PROCESS_ATTACH:
 			if ( (g_tls_index = TlsAlloc()) == TLS_OUT_OF_INDEXES ) return FALSE;
+			if ( dc_init_host() != ST_OK ) {
+				TlsFree(g_tls_index);
+				return FALSE;
+			}
 			g_dc_mutex = CreateMutex(NULL, FALSE, L"DISKCRYPTOR_MUTEX");
 			g_inst_dll = hinstDLL;
 		break;
