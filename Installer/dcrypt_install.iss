@@ -69,7 +69,7 @@ var
   DrvVersion: Cardinal;
 begin
 
-  MsgBox('This is a BETA release, use it at your own risk!'#13#10'This tool is provided on an "as is" basis, with no warranty of any kind, express or implied.', mbError, MB_OK);
+  SuppressibleMsgBox('This is a BETA release, use it at your own risk!'#13#10'This tool is provided on an "as is" basis, with no warranty of any kind, express or implied.', mbError, MB_OK, IDOK);
 
   GetWindowsVersionEx(Version);
 
@@ -102,7 +102,7 @@ begin
   begin
     if (DeleteFlag <> 0) then
     begin
-      if MsgBox('You must restart your computer before installing DiskCryptor.'#13#10'Do you want to restart your computer now?', mbConfirmation, MB_YESNO) = IDYES then
+      if SuppressibleMsgBox('You must restart your computer before installing DiskCryptor.'#13#10'Do you want to restart your computer now?', mbConfirmation, MB_YESNO, IDNO) = IDYES then
       begin
         Exec(ExpandConstant('{sys}\shutdown.exe'), '/r /t 0', '', SW_SHOW, ewWaitUntilTerminated, ExecRet);
       end;
@@ -148,6 +148,16 @@ begin
   Result := True;
 end;
 
+var
+  DriverInstallFailed: Boolean;
+
+function GetCustomSetupExitCode(): Integer;
+begin
+  Result := 0;
+  if WizardSilent and DriverInstallFailed then
+    Result := 100;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ExecRet: Integer;
@@ -163,7 +173,10 @@ begin
 
   // install the driver
   if (Exec(ExpandConstant('{app}\dcinst.exe'), '-setup', '', SW_HIDE, ewWaitUntilTerminated, ExecRet) = False) or (ExecRet <> 0) then
-    MsgBox('Error occurred when installing driver (error code: ' + IntToStr(ExecRet) + ' ).', mbError, MB_OK);
+  begin
+    DriverInstallFailed := True;
+    SuppressibleMsgBox('Error occurred when installing driver (error code: ' + IntToStr(ExecRet) + ' ).', mbError, MB_OK, IDOK);
+  end;
  
 end;
 
