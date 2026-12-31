@@ -51,6 +51,10 @@ _add_drive_node(
 	if ( mnt == NULL )
 	{
 		mnt = malloc( sizeof(_dnode) );
+		if ( mnt == NULL )
+		{
+			return;
+		}
 		memset( mnt, 0, sizeof(_dnode) );
 	}
 	mnt->exists = TRUE;
@@ -93,6 +97,11 @@ _add_drive_node(
 		if (! root_exists )
 		{
 			root = malloc(sizeof(_dnode));	
+			if ( root == NULL )
+			{
+				free(mnt);
+				return;
+			}
 			root->is_root = TRUE;
 
 			memcpy(&root->mnt.info, vol, sizeof(vol_inf));
