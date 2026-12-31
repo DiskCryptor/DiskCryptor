@@ -93,6 +93,11 @@ static const dc_host g_dcapi_host = {
     NULL        /* no wipe: dcapi never calls dc_change_pass_bak */
 };
 
+int dc_init_host(void)
+{
+    return dc_lib_init(&g_dcapi_host);
+}
+
 int dc_init_crypto()
 {
     static int initialized = 0;
@@ -101,7 +106,7 @@ int dc_init_crypto()
     {
         dc_conf_data conf;
 
-        dc_lib_init(&g_dcapi_host);
+        dc_init_host();
 
         /* volume_lib deliberately does not do this: only the caller knows when
            the configuration that decides hw_crypt has been read. */

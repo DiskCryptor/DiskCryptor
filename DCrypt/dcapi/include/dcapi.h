@@ -16,6 +16,7 @@
 #ifdef DCAPI_DLL
  extern HINSTANCE g_inst_dll;
  extern DWORD     g_tls_index;
+ int              dc_init_host(void);
 #endif
 
 #endif
