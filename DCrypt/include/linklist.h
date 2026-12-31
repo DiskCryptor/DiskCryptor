@@ -1,5 +1,5 @@
-#ifndef _LINKLIST_
-#define _LINKLIST_
+#ifndef DCRYPT_INCLUDE_LINKLIST_H
+#define DCRYPT_INCLUDE_LINKLIST_H
 
 typedef struct _list_entry 
 {

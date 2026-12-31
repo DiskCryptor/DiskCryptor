@@ -1,5 +1,5 @@
-#ifndef _DEFINES_H_
-#define _DEFINES_H_
+#ifndef DCRYPT_INCLUDE_DEFINES_H
+#define DCRYPT_INCLUDE_DEFINES_H
 
 #ifdef IS_DRIVER
  #include <ntifs.h>
